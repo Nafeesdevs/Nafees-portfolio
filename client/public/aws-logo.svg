@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">AWS</title>
+  <rect width="512" height="512" rx="36" fill="#071c2c"/>
+  <text x="256" y="277" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="164" font-weight="400" letter-spacing="-10" text-anchor="middle">aws</text>
+  <path d="M143 323c72 51 167 62 248 20" fill="none" stroke="#ff9900" stroke-width="18" stroke-linecap="round"/>
+  <path d="M359 330c18-2 35-1 50 3-3 16-10 31-21 44" fill="none" stroke="#ff9900" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
