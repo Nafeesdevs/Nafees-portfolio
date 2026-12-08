@@ -4,9 +4,9 @@ import { useGSAP } from '@gsap/react';
 
 const VALUE_COPY = {
   label: 'From idea to launch',
-  intro: 'I help founders and growing businesses create',
+  intro: 'I build scalable full-stack products and AI-powered automation',
   keywords: ['Clear Product Direction', 'Intuitive Digital Experiences', 'Fast and Accessible Websites', 'Scalable Web Applications', 'Practical AI Integrations', 'Reliable Production Systems'],
-  outro: 'Every project is shaped around real users, clear business goals and long-term maintainability.',
+  outro: 'that simplify workflows and help businesses grow.',
 };
 
 /**
@@ -24,15 +24,9 @@ export default function Keywords({ profile }) {
   const tokens = useMemo(() => {
     const t = [];
     intro.split(' ').filter(Boolean).forEach((w) => t.push({ w, k: false }));
-    kws.forEach((kw, i) => {
-      const sep = i === kws.length - 1 ? '.' : i === kws.length - 2 ? ' &' : ',';
-      const parts = kw.split(' ');
-      parts.forEach((p, j) => t.push({ w: j === parts.length - 1 ? p + (sep === ' &' ? '' : sep) : p, k: true }));
-      if (sep === ' &') t.push({ w: '&', k: false });
-    });
     outro.split(' ').filter(Boolean).forEach((w) => t.push({ w, k: false, o: true }));
     return t;
-  }, [intro, outro, kws.join('|')]);
+  }, [intro, outro]);
 
   useGSAP(
     () => {
@@ -60,14 +54,14 @@ export default function Keywords({ profile }) {
   );
 
   return (
-    <section id="keywords" ref={root} data-nav="dark" className="relative z-10 -mt-px rounded-t-[28px] border-t border-white/10 bg-ink py-20 sm:rounded-t-[44px] sm:py-24 lg:py-28">
+    <section id="keywords" ref={root} data-nav="dark" className="relative z-10 -mt-px rounded-t-[28px] border-t border-white/10 bg-ink py-20 sm:rounded-t-[44px] sm:py-24 lg:py-28 [overflow-anchor:none]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 rounded-t-[inherit] bg-[radial-gradient(60%_100%_at_50%_0%,rgba(255,255,255,.06),transparent)]" />
       <div className="container-x px-8 sm:px-16 md:px-24 lg:px-36 xl:px-48 2xl:px-56">
         <div className="mx-auto max-w-[1200px]">
           <p className="kw-label type-lead mb-6 font-bold tracking-wide text-lime-3">{label}</p>
-          <p ref={text} className="kw-text text-[clamp(2.15rem,4.5vw,4.25rem)] text-pretty font-semibold leading-[1.18] tracking-[-0.035em]">
+          <p ref={text} className="kw-text text-[clamp(2.35rem,4.8vw,4.5rem)] uppercase text-pretty font-semibold leading-[1.15] tracking-[-0.035em]">
             {tokens.map((t, i) => (
-              <span key={i} className={`kw inline opacity-30 [will-change:opacity] ${t.k ? 'font-bold text-paper' : t.o ? 'text-sand' : 'text-paper/95'}`}>
+              <span key={i} className={`kw inline opacity-30 [will-change:opacity] ${t.o ? 'text-sand font-semibold' : 'text-paper'}`}>
                 {t.w}{' '}
               </span>
             ))}
