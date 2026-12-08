@@ -203,7 +203,7 @@ export default function CaseStudy() {
       {p.quote && (
         <section data-nav="dark" className="relative z-40 -mt-10 rounded-t-[28px] bg-ink py-[16vh] text-center sm:rounded-t-[44px]">
           <div className="container-x max-w-5xl">
-            <div className="cs-quote-mark mx-auto font-serif text-[110px] leading-[0.5] text-lime">“</div>
+            <div className="cs-quote-mark mx-auto text-[110px] leading-[0.5] text-lime">“</div>
             <p className="cs-scrub mt-10 text-[clamp(1.6rem,3.1vw,3rem)] font-medium leading-[1.22] tracking-tighter2">
               {p.quote.split(' ').map((w, i) => <span key={i} className="kw">{w} </span>)}
             </p>

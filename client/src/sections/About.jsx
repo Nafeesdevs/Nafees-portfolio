@@ -14,7 +14,7 @@ export default function About({ profile }) {
       gsap.fromTo('.ab-img', { yPercent: -10, scale: 1.22 }, { yPercent: 10, scale: 1.08, force3D: true, ease: 'none', scrollTrigger: { trigger: '.ab-frame', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
       gsap.fromTo('.ab-bio .kw', { opacity: 0.13, y: 7 }, { opacity: 1, y: 0, force3D: true, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.ab-bio', start: 'top 82%', end: 'bottom 52%', scrub: 0.75 } });
     },
-    { scope: root, dependencies: [profile.photo] }
+    { scope: root, dependencies: [profile.photo, profile.aboutBio] }
   );
 
   const socials = [

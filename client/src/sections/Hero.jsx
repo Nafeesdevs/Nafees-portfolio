@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { SplitWords, Magnetic } from '../components/ui';
+import { asset } from '../lib/api';
 import { useLenis, scrollToId } from '../lib/smooth';
 
 function RoleRotator({ roles }) {
@@ -38,7 +39,7 @@ function RoleRotator({ roles }) {
 export default function Hero({ profile, ready }) {
   const root = useRef();
   const lenis = useLenis();
-  const roles = profile.roles?.length ? profile.roles : ['Full-Stack Developer', 'Product Builder', 'Problem Solver'];
+  const roles = profile.roles?.length ? profile.roles : ['Full-Stack Developer', 'Problem Solver'];
 
   // Static random sets so they don't change on re-render
   const stars = useMemo(() => Array.from({ length: 70 }, () => ({ x: Math.random() * 100, y: Math.random() * 100, s: Math.random() * 1.6 + 0.4, d: Math.random() * 5, t: 2 + Math.random() * 4 })), []);
@@ -142,21 +143,66 @@ export default function Hero({ profile, ready }) {
           <SplitWords text={l2} className="hero-line-b block" wordClass="opacity-0" />
         </h1>
 
-        <p className="hero-fade type-lead mt-6 leading-[1.3em] text-paper/60 opacity-0">
-          {profile.heroGreeting || 'Hi, I’m'} <span className="text-paper">{profile.name}</span> —<br className="sm:hidden" /> <span className="whitespace-nowrap">{profile.heroRolePrefix || 'I’m a'} <RoleRotator roles={roles} /></span>
+        <p className="hero-fade type-lead mt-6 max-w-2xl leading-[1.3em] text-paper/60 opacity-0">
+          {profile.heroGreeting || "Hi, I'm"} <span className="text-paper">{profile.name}</span> — {profile.heroSubline || 'a Full-Stack Developer building modern web applications, backend systems and practical AI integrations.'}
         </p>
 
         <div className="hero-fade mt-9 flex flex-wrap items-center justify-center gap-3 opacity-0">
-          <Magnetic>
-            <button onClick={() => scrollToId(lenis, 'contact')} className="btn-primary">
-              {profile.heroPrimaryCta || 'Start a Chat'}
-            </button>
-          </Magnetic>
-          <Magnetic>
-            <button onClick={() => scrollToId(lenis, 'projects')} className="btn-secondary">
-              {profile.heroSecondaryCta || 'Explore Work'}
-            </button>
-          </Magnetic>
+          {profile.heroPrimaryCtaEnabled !== false && (
+            <Magnetic>
+              {(profile.heroPrimaryCtaUrl || '#contact').startsWith('#') ? (
+                <button onClick={() => scrollToId(lenis, (profile.heroPrimaryCtaUrl || '#contact').slice(1))} className="btn-primary">
+                  {profile.heroPrimaryCta || "Let's Talk"}
+                </button>
+              ) : (
+                <a href={profile.heroPrimaryCtaUrl} target="_blank" rel="noreferrer" className="btn-primary">
+                  {profile.heroPrimaryCta || "Let's Talk"}
+                </a>
+              )}
+            </Magnetic>
+          )}
+          {profile.heroSecondaryCtaEnabled !== false && (
+            <Magnetic>
+              {(profile.heroSecondaryCtaUrl || '#projects').startsWith('#') ? (
+                <button onClick={() => scrollToId(lenis, (profile.heroSecondaryCtaUrl || '#projects').slice(1))} className="btn-secondary">
+                  {profile.heroSecondaryCta || 'Explore My Work'}
+                </button>
+              ) : (
+                <a href={profile.heroSecondaryCtaUrl} target="_blank" rel="noreferrer" className="btn-secondary">
+                  {profile.heroSecondaryCta || 'Explore My Work'}
+                </a>
+              )}
+            </Magnetic>
+          )}
+          {profile.heroResumeCtaEnabled !== false && (
+            <Magnetic>
+              {profile.resumeUrl ? (
+                <a
+                  href={asset(profile.resumeUrl)}
+                  target="_blank"
+                  rel="noreferrer"
+                  download
+                  className="btn-secondary"
+                >
+                  {profile.heroResumeCta || 'Download Resume'}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+              ) : (
+                <button onClick={() => scrollToId(lenis, 'about')} className="btn-secondary" title="Upload resume PDF in Admin">
+                  {profile.heroResumeCta || 'Download Resume'}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </button>
+              )}
+            </Magnetic>
+          )}
         </div>
 
         <div className="hero-fade glass type-body absolute bottom-[7vh] rounded-xl px-5 py-2.5 text-paper/60 opacity-0">

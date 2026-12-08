@@ -28,7 +28,7 @@
   .type-display { font-size: clamp(3rem, 7vw, 7rem); }
   .type-display-xl { font-size: clamp(3.25rem, 12vw, 11.25rem); }
   .h-display { @apply font-sans font-medium tracking-tightest leading-[0.92]; }
-  .serif-i { @apply font-serif italic font-normal tracking-normal; }
+  .serif-i { @apply font-normal tracking-normal not-italic; }
   .btn-primary, .btn-lime {
     @apply relative isolate inline-flex items-center gap-2 overflow-hidden rounded-[14px] border px-5 py-3 text-sm font-medium text-paper backdrop-blur-xl transition-all duration-500;
     border-color: rgba(197,255,137,.3);
