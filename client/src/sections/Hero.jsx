@@ -151,11 +151,11 @@ export default function Hero({ profile, ready }) {
           {profile.heroPrimaryCtaEnabled !== false && (
             <Magnetic>
               {(profile.heroPrimaryCtaUrl || '#contact').startsWith('#') ? (
-                <button onClick={() => scrollToId(lenis, (profile.heroPrimaryCtaUrl || '#contact').slice(1))} className="btn-primary">
+                <button onClick={() => scrollToId(lenis, (profile.heroPrimaryCtaUrl || '#contact').slice(1))} className="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-paper active:scale-[0.98]">
                   {profile.heroPrimaryCta || "Let's Talk"}
                 </button>
               ) : (
-                <a href={profile.heroPrimaryCtaUrl} target="_blank" rel="noreferrer" className="btn-primary">
+                <a href={profile.heroPrimaryCtaUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-paper active:scale-[0.98]">
                   {profile.heroPrimaryCta || "Let's Talk"}
                 </a>
               )}
@@ -174,7 +174,10 @@ export default function Hero({ profile, ready }) {
               )}
             </Magnetic>
           )}
-          {profile.heroResumeCtaEnabled !== false && (
+        </div>
+
+        {profile.heroResumeCtaEnabled !== false && (
+          <div className="hero-fade absolute bottom-[11vh] opacity-0">
             <Magnetic>
               {profile.resumeUrl ? (
                 <a
@@ -182,19 +185,31 @@ export default function Hero({ profile, ready }) {
                   target="_blank"
                   rel="noreferrer"
                   download
-                  className="btn-secondary"
+                  className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:bg-paper active:scale-[0.98]"
                 >
-                  {profile.heroResumeCta || 'Download Resume'}
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-ink" />
+                  </span>
+                  <span>{profile.heroResumeCta || 'Download Resume'}</span>
+                  <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
                 </a>
               ) : (
-                <button onClick={() => scrollToId(lenis, 'about')} className="btn-secondary" title="Upload resume PDF in Admin">
-                  {profile.heroResumeCta || 'Download Resume'}
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <button
+                  onClick={() => scrollToId(lenis, 'about')}
+                  title="Upload resume PDF in Admin"
+                  className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:bg-paper active:scale-[0.98]"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-ink" />
+                  </span>
+                  <span>{profile.heroResumeCta || 'Download Resume'}</span>
+                  <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
@@ -202,12 +217,8 @@ export default function Hero({ profile, ready }) {
                 </button>
               )}
             </Magnetic>
-          )}
-        </div>
-
-        <div className="hero-fade glass type-body absolute bottom-[7vh] rounded-xl px-5 py-2.5 text-paper/60 opacity-0">
-          {roles.map((r) => `${r}.`).join(' ')}
-        </div>
+          </div>
+        )}
       </div>
 
       {profile.available && (
