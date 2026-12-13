@@ -6,13 +6,13 @@ export const profile = {
   logoText: 'nafees',
   navHomeLabel: 'Home', navServicesLabel: 'Services', navProjectsLabel: 'Projects', navExperienceLabel: 'Experience', navAboutLabel: 'About', navContactLabel: 'Contact',
   navCtaLabel: 'Let’s Talk', mobileCtaLabel: 'Start a project',
-  roles: ['Full-Stack Developer', 'Problem Solver'],
+  roles: ['Full-Stack Developer', 'Freelancer', 'Web Application Architect', 'Backend Systems Engineer', 'Practical AI Integrator', 'Problem Solver'],
   heroGreeting: "Hi, I'm", heroRolePrefix: 'a',
   heroPrimaryCta: "Let's Talk", heroPrimaryCtaUrl: '#contact', heroPrimaryCtaEnabled: true,
   heroSecondaryCta: 'Explore My Work', heroSecondaryCtaUrl: '#projects', heroSecondaryCtaEnabled: true,
-  heroResumeCta: 'Download Resume', heroResumeCtaEnabled: true,
+  heroResumeCta: 'View / Download Resume', heroResumeCtaEnabled: true,
   availabilityLabel: 'Available for work', scrollLabel: 'Scroll ↓',
-  heroHeadline: 'I build web applications that solve real problems.',
+  heroHeadline: 'I engineer scalable web & AI products.',
   heroSubline: 'a Full-Stack Developer building modern web applications, backend systems and practical AI integrations.',
   keywordsLabel: 'From idea to launch',
   keywordsIntro: 'I build scalable full-stack products and AI-powered automation',
@@ -94,9 +94,28 @@ export const services = [
 ].map(([title, description], order) => ({ title, description, order }));
 
 export const experience = [
-  { role: 'Freelance Full-Stack Developer', company: 'Self-employed', period: '2023 — Present', location: 'Remote', current: true, description: 'Designing and building websites, SaaS platforms and AI-powered automations for clients across India, the Middle East and Europe.' },
-  { role: 'Frontend Developer', company: 'Studio Agency', period: '2022 — 2023', location: 'Hybrid', description: 'Built animated marketing sites and React dashboards, introduced a component library and cut page load times by 40%.' },
-  { role: 'Web Developer Intern', company: 'Tech Startup', period: '2021 — 2022', location: 'On-site', description: 'Shipped landing pages, integrated REST APIs and learned to deliver production work on tight timelines.' },
+  {
+    role: 'Freelance Full-Stack Developer',
+    company: 'Self-employed',
+    period: '2026 — Present',
+    location: 'Remote',
+    current: true,
+    description: 'Built and shipped 6+ production web applications and client SaaS tools end-to-end using React, Next.js, Node.js, Express, and MongoDB, cutting client manual workflow time by 40% through custom REST APIs, database modeling, and automated integrations.',
+  },
+  {
+    role: 'Full-Stack Developer Intern',
+    company: 'SDL Creative Group',
+    period: 'Sep 2026 — Oct 2026',
+    location: 'On-site',
+    description: 'Engineered and deployed full-stack web applications in a 4-person agile team, cutting page load times by 42% (Lighthouse 66 → 95), API latency by 35%, and user drop-off by 28% by building Node.js/Express RESTful APIs, JWT + RBAC auth, Razorpay payment integrations, and optimized React + Tailwind CSS admin dashboards.',
+  },
+  {
+    role: 'Data Science Intern',
+    company: 'Tech Startup',
+    period: '2025 — 2026',
+    location: 'On-site',
+    description: 'Analyzed 50K+ structured records and improved predictive model accuracy by 18% while cutting manual reporting time by 35% by building Python (Pandas, NumPy, Scikit-learn) data cleaning pipelines, performing exploratory data analysis (EDA), engineering features, and delivering interactive KPI dashboards.',
+  },
 ].map((e, order) => ({ ...e, order }));
 
 const P = (n) => `/seed/project-${n}`;

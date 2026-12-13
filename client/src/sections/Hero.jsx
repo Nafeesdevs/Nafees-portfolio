@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -6,32 +6,71 @@ import { SplitWords, Magnetic } from '../components/ui';
 import { asset } from '../lib/api';
 import { useLenis, scrollToId } from '../lib/smooth';
 
-function RoleRotator({ roles }) {
-  const ref = useRef();
-  const filteredRoles = roles.filter(Boolean);
-  const list = filteredRoles.length ? filteredRoles : ['Developer'];
-  const widest = list.reduce((longest, role) => role.length > longest.length ? role : longest, list[0]);
-  useGSAP(
-    () => {
-      const el = ref.current;
-      if (!el) return;
-      el.textContent = list[0];
-      if (list.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function TypewriterRoles({ roles }) {
+  const list = useMemo(() => {
+    const filtered = (roles || []).map((r) => (r || '').trim()).filter(Boolean);
+    return filtered.length ? filtered : ['Full-Stack Developer'];
+  }, [roles]);
 
-      const tl = gsap.timeline({ repeat: -1 });
-      list.forEach((_, i) => {
-        const next = list[(i + 1) % list.length];
-        tl.to(el, { yPercent: -70, opacity: 0, filter: 'blur(4px)', duration: 0.42, ease: 'power2.in', delay: 1.8 })
-          .set(el, { yPercent: 70, textContent: next })
-          .to(el, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.55, ease: 'power3.out', force3D: true });
-      });
-    },
-    { dependencies: [list.join('|')] }
-  );
+  const [text, setText] = useState('');
+  const [cursorOn, setCursorOn] = useState(true);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setText(list[0]);
+      return;
+    }
+
+    const blink = setInterval(() => setCursorOn((v) => !v), 530);
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    let timer;
+
+    const step = () => {
+      const current = list[roleIndex];
+      if (!deleting) {
+        charIndex += 1;
+        setText(current.slice(0, charIndex));
+        if (charIndex >= current.length) {
+          if (list.length < 2) return;
+          deleting = true;
+          timer = setTimeout(step, 1900);
+        } else {
+          const jitter = 45 + Math.floor(Math.random() * 35);
+          timer = setTimeout(step, jitter);
+        }
+      } else {
+        charIndex -= 1;
+        setText(current.slice(0, Math.max(0, charIndex)));
+        if (charIndex <= 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % list.length;
+          timer = setTimeout(step, 300);
+        } else {
+          timer = setTimeout(step, 28);
+        }
+      }
+    };
+
+    setText('');
+    timer = setTimeout(step, 350);
+    return () => {
+      clearInterval(blink);
+      clearTimeout(timer);
+    };
+  }, [list]);
+
   return (
-    <span className="relative inline-grid h-[1.3em] overflow-hidden align-bottom leading-[1.3em]">
-      <span aria-hidden="true" className="invisible col-start-1 row-start-1 whitespace-nowrap">{widest}</span>
-      <span ref={ref} className="col-start-1 row-start-1 block whitespace-nowrap font-bold text-paper [backface-visibility:hidden] [will-change:transform,opacity,filter]">{list[0]}</span>
+    <span className="inline-flex items-baseline">
+      <span className="border-b border-white/35 pb-0.5 font-semibold text-paper">
+        {text || '\u200B'}
+      </span>
+      <span
+        className={`ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[0.14em] bg-paper transition-opacity duration-75 ${cursorOn ? 'opacity-100' : 'opacity-0'}`}
+        aria-hidden="true"
+      />
     </span>
   );
 }
@@ -39,7 +78,7 @@ function RoleRotator({ roles }) {
 export default function Hero({ profile, ready }) {
   const root = useRef();
   const lenis = useLenis();
-  const roles = profile.roles?.length ? profile.roles : ['Full-Stack Developer', 'Problem Solver'];
+  const roles = profile.roles?.length ? profile.roles : ['Full-Stack Developer', 'Freelancer', 'Web Application Architect', 'Backend Systems Engineer', 'Practical AI Integrator', 'Problem Solver'];
 
   // Static random sets so they don't change on re-render
   const stars = useMemo(() => Array.from({ length: 70 }, () => ({ x: Math.random() * 100, y: Math.random() * 100, s: Math.random() * 1.6 + 0.4, d: Math.random() * 5, t: 2 + Math.random() * 4 })), []);
@@ -54,7 +93,8 @@ export default function Hero({ profile, ready }) {
   useGSAP(
     () => {
       // Ambient light drift (always running, like the reference)
-      gsap.to('.glow-c', { opacity: 0.55, scale: 1.3, duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('.glow-c', { opacity: 0.65, scale: 1.35, xPercent: 10, yPercent: -8, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('.glow-a', { opacity: 0.45, scale: 1.25, xPercent: -12, yPercent: 10, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
       // Mouse parallax on the light rig
       const qa = gsap.quickTo('.rig', 'x', { duration: 1.6, ease: 'power3' });
@@ -95,6 +135,7 @@ export default function Hero({ profile, ready }) {
     <section id="home" ref={root} data-nav="dark" className="sticky top-0 h-[100svh] min-h-[640px] overflow-hidden bg-black">
       {/* ---------- Light rig ---------- */}
       <div className="rig absolute inset-[-6%] opacity-0">
+        <div className="hero-glow glow-a left-[10%] top-[-18%] h-[42vh] w-[42vw] bg-[radial-gradient(closest-side,rgba(255,255,255,.07),transparent)] opacity-25" />
         <div className="hero-glow glow-c bottom-[-30%] left-[35%] h-[50vh] w-[40vw] bg-[radial-gradient(closest-side,rgba(197,255,137,.16),transparent)] opacity-30" />
       </div>
 
@@ -138,16 +179,25 @@ export default function Hero({ profile, ready }) {
 
       {/* ---------- Content ---------- */}
       <div className="hero-content relative z-10 flex h-full flex-col items-center justify-center px-5 text-center">
-        <h1 className="hero-h h-display type-display max-w-[16ch] text-white sm:max-w-none">
+        {profile.available && (
+          <div className="hero-fade mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-paper/80 opacity-0 backdrop-blur-md lg:hidden">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+            </span>
+            <span>{profile.availabilityLabel || 'Available for work'}</span>
+          </div>
+        )}
+        <h1 className="hero-h h-display max-w-[18ch] text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.08] tracking-[-0.02em] text-white sm:max-w-none">
           <SplitWords text={l1} className="hero-line-a block" wordClass="opacity-0" />
-          <SplitWords text={l2} className="hero-line-b block" wordClass="opacity-0" />
+          <SplitWords text={l2} className="hero-line-b block text-paper/80" wordClass="opacity-0" />
         </h1>
 
-        <p className="hero-fade type-lead mt-6 max-w-2xl leading-[1.3em] text-paper/60 opacity-0">
-          {profile.heroGreeting || "Hi, I'm"} <span className="text-paper">{profile.name}</span> — {profile.heroSubline || 'a Full-Stack Developer building modern web applications, backend systems and practical AI integrations.'}
+        <p className="hero-fade mt-7 max-w-3xl text-lg leading-[1.5em] tracking-[-0.01em] text-paper/70 opacity-0 sm:text-xl md:text-2xl">
+          {profile.heroGreeting || "Hi, I'm"} <span className="font-semibold text-white">{profile.name}</span> — <TypewriterRoles roles={roles} />
         </p>
 
-        <div className="hero-fade mt-9 flex flex-wrap items-center justify-center gap-3 opacity-0">
+        <div className="hero-fade mt-10 flex flex-wrap items-center justify-center gap-3.5 opacity-0">
           {profile.heroPrimaryCtaEnabled !== false && (
             <Magnetic>
               {(profile.heroPrimaryCtaUrl || '#contact').startsWith('#') ? (
@@ -185,13 +235,15 @@ export default function Hero({ profile, ready }) {
                   target="_blank"
                   rel="noreferrer"
                   download
+                  title="PDF · Updated 2026"
                   className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:bg-paper active:scale-[0.98]"
                 >
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40 opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-ink" />
                   </span>
-                  <span>{profile.heroResumeCta || 'Download Resume'}</span>
+                  <span>{profile.heroResumeCta || 'View / Download Resume'}</span>
+                  <span className="hidden rounded-md bg-ink/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-ink/70 sm:inline-block">PDF · 2026</span>
                   <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
@@ -201,14 +253,15 @@ export default function Hero({ profile, ready }) {
               ) : (
                 <button
                   onClick={() => scrollToId(lenis, 'about')}
-                  title="Upload resume PDF in Admin"
+                  title="PDF · Updated 2026"
                   className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:bg-paper active:scale-[0.98]"
                 >
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40 opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-ink" />
                   </span>
-                  <span>{profile.heroResumeCta || 'Download Resume'}</span>
+                  <span>{profile.heroResumeCta || 'View / Download Resume'}</span>
+                  <span className="hidden rounded-md bg-ink/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-ink/70 sm:inline-block">PDF · 2026</span>
                   <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
